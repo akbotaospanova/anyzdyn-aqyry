@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Идея мұнарасы</title>
+<meta name="claude:search" content="Қазақ әдебиеті пәнінің 10-сыныпқа арналған сабақ сайты: Ә.Кекілбаевтың «Аңыздың ақыры» романындағы авторлық идея. Теория, зияткерлік алаң, интерактивті ойындар, жеке, жұптық және топтық тапсырмалар, дескрипторлар, рефлексия және үй тапсырмасы бар. Көк фонды оқу беті, lesson site, Kazakh literature lesson.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=PT+Serif:wght@400;700&display=swap">
+<style>
+/* Layout: one long lesson page. Sticky stage nav, blue ground, amber "tower light" accent for anything interactive. */
+:root{
+  --bg:#0A2A66; --bg-deep:#071E4D; --panel:rgba(255,255,255,.07); --panel-2:rgba(255,255,255,.12);
+  --ink:#EEF4FF; --muted:#B9CCEE; --line:rgba(255,255,255,.2); --accent:#FFC94D; --accent-ink:#2B1D00;
+  --good:#6FE0AB; --bad:#FF9A9A;
+  --serif:'PT Serif',Georgia,'Times New Roman',serif; --sans:'Inter','Segoe UI',Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:linear-gradient(180deg,var(--bg-deep) 0,var(--bg) 380px,var(--bg) 100%);background-color:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg-deep);z-index:30}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg-deep);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:8px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--panel-2);color:var(--ink);outline:none}
+header.hero{padding-block:44px 28px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 10px}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,6vw,54px);font-weight:700}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:8px}
+h3{font-size:19px;margin-bottom:6px}
+.lead{color:var(--muted);max-width:62ch;margin:14px 0 0}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:26px}
+.meta div{border-top:1px solid var(--line);padding-top:8px;font-size:14px;color:var(--muted)}
+.meta b{display:block;color:var(--ink);font-weight:500;font-size:15px}
+section{padding-block:36px;border-top:1px solid var(--line)}
+.sec-sub{color:var(--muted);margin:0 0 20px;max-width:64ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.card p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.card b{color:var(--ink)}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+.steps span{background:var(--accent);color:var(--accent-ink);font-weight:600;border-radius:8px;padding:8px 14px;font-size:14px}
+.steps i{color:var(--muted);font-style:normal}
+button,.btn{font:inherit;cursor:pointer}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:10px 18px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:500}
+details p{color:var(--muted);margin:8px 0 0;font-size:15px}
+.game{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.tf-item{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tf-item p{margin:0 0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 16px;font-weight:500}
+.chip:hover{border-color:var(--accent)}
+.fb{font-size:14px;margin-top:8px;min-height:1.2em}
+.ok{color:var(--good)}.no{color:var(--bad)}
+.scorebar{font-weight:600;color:var(--accent)}
+.tower-wrap{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:20px;align-items:end}
+.tower{display:flex;flex-direction:column-reverse;gap:4px;width:120px}
+.floor{height:34px;border-radius:3px;background:var(--bg-deep);border:1px solid var(--line);transition:background .4s}
+.floor.lit{background:var(--accent);border-color:var(--accent);box-shadow:0 0 18px rgba(255,201,77,.45)}
+.floor.miss{background:#5A2B3B}
+.floor:nth-child(5){width:70%;margin-inline:auto}
+.opt{display:block;width:100%;text-align:left;margin-bottom:8px;background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--good);background:rgba(111,224,171,.18)}
+.opt.wrong{border-color:var(--bad);background:rgba(255,154,154,.16)}
+@media (max-width:520px){.tower-wrap{grid-template-columns:minmax(0,1fr) 84px}.tower{width:84px}}
+label.f{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--bg-deep);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{min-height:76px;resize:vertical}
+textarea::placeholder,input::placeholder{color:#8FA8D6}
+.task{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:20px;min-width:0}
+.task-head{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.badge{font-size:13px;color:var(--accent-ink);background:var(--accent);border-radius:20px;padding:2px 12px;font-weight:600}
+.desc{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
+.desc b{font-size:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:6px 0;font-size:15px;color:var(--muted)}
+.chk input{margin-top:5px;accent-color:var(--accent);width:18px;height:18px;flex:none}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.total{position:sticky;bottom:0;background:var(--bg-deep);border:1px solid var(--accent);border-radius:12px;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+.total strong{font-family:var(--serif);font-size:26px;color:var(--accent)}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.lvl{text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px}
+.lvl[aria-pressed=true]{border-color:var(--accent);background:rgba(255,201,77,.16)}
+.lvl b{display:block;color:var(--accent)}
+.home{background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:20px}
+.home h3{color:var(--accent-ink)}
+.home p{margin:6px 0 0}
+footer{padding-block:26px 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.floor{transition:none}}
+</style>
+
+</head>
+<body>
+<nav><div class="wrap">
+  <a href="#basy">Басы</a><a href="#teoria">Теория</a><a href="#zia">Зияткерлік алаң</a><a href="#oyyn">Ойындар</a><a href="#tapsyrma">Тапсырмалар</a><a href="#sony">Рефлексия</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <p class="eyebrow">Қазақ әдебиеті · 10-сынып · 10.12.2026</p>
+  <h1>«Аңыздың ақыры» романындағы авторлық идея</h1>
+  <p class="lead">Әбіш Кекілбаев аңыз желісі арқылы қандай ой айтады және ол бүгінгі өмірмен қалай байланысады? Сабақ соңында өз «идея мұнараңды» тұрғызасың.</p>
+  <div class="meta">
+    <div>Оқу мақсаты<b>10.2.2.1 шығармадағы авторлық идеяның өмір шындығымен байланысын айқындау</b></div>
+    <div>Сабақ мақсаты<b>Романдағы авторлық идеяның өмір шындығымен байланысын айқындайды</b></div>
+    <div>Педагог<b>Оспанова Ақбота Ахметжанқызы</b></div>
+  </div>
+</div></header>
+
+<section id="basy"><div class="wrap">
+  <p class="eyebrow">Басы · 10 минут</p>
+  <h2>Шындық па, аңыз ба?</h2>
+  <p class="sec-sub">Тұжырымды оқы, «Шын» немесе «Жалған» таңда. Жауабыңды романнан дәлелде.</p>
+  <div class="game" id="tf"></div>
+  <p class="scorebar" id="tfscore" style="margin-top:14px"></p>
+</div></section>
+
+<section id="teoria"><div class="wrap">
+  <p class="eyebrow">Теория · 5 минут</p>
+  <h2>Авторлық идея дегеніміз не?</h2>
+  <p class="sec-sub">Авторлық идея — жазушының сюжет, образ және символ арқылы жеткізетін басты ойы, адамға, өмірге көзқарасы.</p>
+  <div class="grid">
+    <div class="card"><span class="tag">Тақырып</span><h3>Не туралы?</h3><p>Шығыс аңызы желісіндегі Әміршінің өмірінің соңғы кезеңі.</p></div>
+    <div class="card"><span class="tag">Мәселе</span><h3>Қандай түйін көтерілді?</h3><p>Билік пен адам, өмір мен өлім, шындық пен өтірік, жақсылық пен зұлымдық.</p></div>
+    <div class="card"><span class="tag">Идея</span><h3>Автор не айтқысы келеді?</h3><p>Шексіз билік пен күш адамға бақыт та, мәңгілік те бермейді. Өмірдің өткіншілігін, ақиқат пен адамгершіліктің салмағын ұғыну — адамның нағыз биігі.</p></div>
+  </div>
+  <h3 style="margin-top:28px">Идеяны жеткізетін символдар</h3>
+  <div class="grid" style="margin-top:12px">
+    <div class="card"><b>Мұнара</b><p>Рухани биіктік пен арман әлемі. Төменгі әлем — қала күйбеңі. Екі әлемнің қарама-қайшылығы романның өзегі.</p></div>
+    <div class="card"><b>Қызыл алма мен құрт</b><p>Сырты әдемі, іші шірік жалған билік пен сатқындықтың белгісі.</p></div>
+    <div class="card"><b>Ұлы Шөл</b><p>Әмірші мен оның әскерінің табиғатпен, тағдырмен кездесуі.</p></div>
+  </div>
+  <div class="grid" style="margin-top:14px">
+    <div class="card"><b>Жазушы тәсілі</b><p>Психологизм, ішкі монолог, «сана ағымы», философиялық астар. Автор сөзі мен кейіпкер ойы өріліп отырады.</p></div>
+    <div class="card"><b>Өмір шындығымен байланысы</b><p>Аңыз түрінде барлық заманға ортақ мәселе көтеріледі: билікке құмарлық, жағымпаздық, адамның жауапкершілігі.</p></div>
+  </div>
+  <p class="eyebrow" style="margin-top:28px">Алгоритм «Идея баспалдағы»</p>
+  <div class="steps"><span>Образ / символ</span><i>→</i><span>Автордың ойы</span><i>→</i><span>Өмір шындығы</span><i>→</i><span>Өз бағам</span></div>
+</div></section>
+
+<section id="zia"><div class="wrap">
+  <p class="eyebrow">Зияткерлік алаң</p>
+  <h2>Ойланайық</h2>
+  <p class="sec-sub">Сұрақты ашып, алдымен өз жауабыңды айт, содан кейін кеңесті оқы.</p>
+  <details><summary>Жазушы аңызды не үшін қайта жазады?</summary><p>Кеңес: аңыздың желісі бұрыннан белгілі. Жазушы оған қандай жаңа мағына береді және ол бүгін неге керек?</p></details>
+  <details><summary>Билік адамды өзгерте ме?</summary><p>Кеңес: романдағы билік пен жалғыздық, билік пен жағымпаздық арасындағы байланысты ойла.</p></details>
+  <details><summary>Мәселе мен идеяның айырмашылығы неде?</summary><p>Кеңес: мәселе — «не көтерілді?», идея — «автор бұған қандай жауап береді?».</p></details>
+  <details><summary>Мұнара неге екі әлемді бөліп көрсетеді?</summary><p>Кеңес: биіктегі арман мен төмендегі күнделікті тіршілікті салыстыр.</p></details>
+</div></section>
+
+<section id="oyyn"><div class="wrap">
+  <p class="eyebrow">Интерактивті ойын</p>
+  <h2>Мұнараға шық!</h2>
+  <p class="sec-sub">Әр дұрыс жауап мұнараның бір қабатын жандырады. Бес қабатты түгел жандыр.</p>
+  <div class="tower-wrap">
+    <div id="qbox"></div>
+    <div class="tower" id="tower" aria-label="Мұнара"></div>
+  </div>
+</div></section>
+
+<section id="tapsyrma"><div class="wrap">
+  <p class="eyebrow">Ортасы · 30 минут</p>
+  <h2>Тапсырмалар</h2>
+  <p class="sec-sub">Жұмысты орында, дескрипторды өзіңе тексер. Төменгі панельде жалпы балл есептеледі.</p>
+
+  <div class="task">
+    <div class="task-head"><h3>1-тапсырма. «Идея іздеуші» · жеке</h3><span class="badge">3 балл · 6 мин</span></div>
+    <p class="sec-sub" style="margin:0">Үш белгі бойынша автордың ойы мен өмір шындығымен байланысын жаз.</p>
+    <div class="cols">
+      <div><label class="f" for="t1a">Мұнара: автордың ойы</label><textarea id="t1a" placeholder="Автор мұнара арқылы ... көрсетеді"></textarea>
+           <label class="f" for="t1a2">Мұнара: өмірмен байланысы</label><textarea id="t1a2"></textarea></div>
+      <div><label class="f" for="t1b">Қызыл алма (құрт): автордың ойы</label><textarea id="t1b"></textarea>
+           <label class="f" for="t1b2">Қызыл алма: өмірмен байланысы</label><textarea id="t1b2"></textarea></div>
+      <div><label class="f" for="t1c">Әмірші мен Ұлы Шөл: автордың ойы</label><textarea id="t1c"></textarea>
+           <label class="f" for="t1c2">Ұлы Шөл: өмірмен байланысы</label><textarea id="t1c2"></textarea></div>
+    </div>
+    <div class="desc"><b>Дескриптор</b>
+      <label class="chk"><input type="checkbox" class="pt" data-pts="1">3 образ/символды дұрыс анықтайды — 1 балл</label>
+      <label class="chk"><input type="checkbox" class="pt" data-pts="1">әрқайсысынан автордың ойын көреді — 1 балл</label>
+      <label class="chk"><input type="checkbox" class="pt" data-pts="1">өмір шындығымен байланыстырады — 1 балл</label>
+    </div>
+  </div>
+
+  <div class="task">
+    <div class="task-head"><h3>2-тапсырма. «Аңыз бен ақиқат» · жұптық</h3><span class="badge">4 балл · 7 мин</span></div>
+    <p class="sec-sub" style="margin:0">Екі тұжырымды таңдап, автор идеясына сәйкестігін дәлелдеңдер немесе терістеңдер.</p>
+    <div style="margin-top:10px">
+      <label class="chk"><input type="checkbox" id="s1">«Билік адамды жалғыздыққа апарады».</label>
+      <label class="chk"><input type="checkbox" id="s2">«Сырты әдемі нәрсенің іші құрт болуы мүмкін».</label>
+      <label class="chk"><input type="checkbox" id="s3">«Адамның нағыз биігі — күш емес, рухани тазалық».</label>
+    </div>
+    <div class="cols">
+      <div><label class="f" for="t2a">Роман дәлелі</label><textarea id="t2a"></textarea></div>
+      <div><label class="f" for="t2b">Авторлық идея</label><textarea id="t2b"></textarea></div>
+      <div><label class="f" for="t2c">Бүгінгі өмірден мысал (билік, ақпарат, жауапкершілік)</label><textarea id="t2c"></textarea></div>
+    </div>
+    <div class="desc"><b>Дескриптор</b>
+      <label class="chk"><input type="checkbox" class="pt" data-pts="1">аңыз желісі мен авторлық идеяны ажыратады — 1 балл</label>
+      <label class="chk"><input type="checkbox" class="pt" data-pts="1">идеяны романнан дәлелдейді — 1 балл</label>
+      <label class="chk"><input type="checkbox" class="pt" data-pts="2">бүгінгі өмірден мысал келтіреді — 2 балл</label>
+    </div>
+  </div>
+
+  <div class="task">
+    <div class="task-head"><h3>3-тапсырма. «Автормен диалог» · топтық</h3><span class="badge">5 балл · 8 мин</span></div>
+    <p class="sec-sub" style="margin:0">Рөлді таңдап, «Идея картасын» жасаңдар. Қорғау — 1 минут.</p>
+    <div class="roles">
+      <div class="card"><b>Философтар</b><p>Билік, өмір мен өлім мәселесі</p></div>
+      <div class="card"><b>Психологтар</b><p>Кейіпкердің жан дүниесі, ішкі күйзелісі</p></div>
+      <div class="card"><b>Қоғам зерттеушілері</b><p>Идеяның бүгінгі қоғамдағы көрінісі</p></div>
+    </div>
+    <label class="f" for="t3i">Орталықта: авторлық идея (1–2 сөйлем)</label><textarea id="t3i"></textarea>
+    <div class="cols">
+      <div><label class="f" for="t3a">Роман дәлелі №1</label><textarea id="t3a"></textarea></div>
+      <div><label class="f" for="t3b">Роман дәлелі №2</label><textarea id="t3b"></textarea></div>
+      <div><label class="f" for="t3c">Символ</label><textarea id="t3c"></textarea></div>
+      <div><label class="f" for="t3d">Бүгінгі өмірден мысал</label><textarea id="t3d"></textarea></div>
+    </div>
+    <label class="f" for="t3q">Автордан сұрақ</label><input type="text" id="t3q" placeholder="Кекілбаев аға, ...">
+    <div class="desc"><b>Дескриптор</b>
+      <label class="chk"><input type="checkbox" class="pt" data-pts="1">идеяны нақты тұжырымдайды — 1 балл</label>
+      <label class="chk"><input type="checkbox" class="pt" data-pts="2">роман мазмұнынан 2 дәлел келтіреді — 2 балл</label>
+      <label class="chk"><input type="checkbox" class="pt" data-pts="1">өмір шындығымен байланыстырады — 1 балл</label>
+      <label class="chk"><input type="checkbox" class="pt" data-pts="1">топта ұжымдық жұмыс жасайды, қорғайды — 1 балл</label>
+    </div>
+  </div>
+
+  <div class="total" aria-live="polite">
+    <span>Жалпы балл (максимум 12)</span><strong id="sum">0</strong><span id="grade">Дескрипторды белгіле</span>
+  </div>
+  <p class="sec-sub" style="font-size:13px">10–12 балл — «5», 8–9 — «4», 5–7 — «3», 0–4 — қосымша қолдау қажет.</p>
+</div></section>
+
+<section id="sony"><div class="wrap">
+  <p class="eyebrow">Соңы · 5 минут</p>
+  <h2>Рефлексия</h2>
+  <h3 style="margin-top:18px">«Идея баспалдағы»: сөйлемді аяқта</h3>
+  <label class="f" for="r1">Авторлық идея — ...</label><input type="text" id="r1">
+  <label class="f" for="r2">Романдағы басты идея — ...</label><input type="text" id="r2">
+  <label class="f" for="r3">Бұл идея бүгінгі өмірде ... көрінеді</label><input type="text" id="r3">
+
+  <h3 style="margin-top:28px">«Мұнара»: қай қабаттасың?</h3>
+  <div class="levels" style="margin-top:10px" id="levels">
+    <button class="lvl" aria-pressed="false"><b>Жоғарғы қабат</b>Тақырыпты толық меңгердім</button>
+    <button class="lvl" aria-pressed="false"><b>Ортаңғы қабат</b>Қосымша көмек керек</button>
+    <button class="lvl" aria-pressed="false"><b>Төменгі қабат</b>Қайталау қажет</button>
+  </div>
+
+  <h3 style="margin-top:28px">Кері байланыс «3-2-1»</h3>
+  <div class="cols">
+    <div><label class="f" for="f3">3 маңызды ақпарат</label><textarea id="f3"></textarea></div>
+    <div><label class="f" for="f2">2 ұсыныс</label><textarea id="f2"></textarea></div>
+    <div><label class="f" for="f1">1 сұрақ</label><textarea id="f1"></textarea></div>
+  </div>
+
+  <div class="home" style="margin-top:30px">
+    <h3>Үй тапсырмасы</h3>
+    <p>«Аңыздың ақыры» романынан бір символды (мұнара, қызыл алма немесе Ұлы Шөл) таңдап, оның авторлық идеяны ашудағы рөлі мен бүгінгі өмірмен байланысы туралы <b>80–100 сөзден тұратын пікір жаз.</b> Құрылымы: көзқарас — дәлел — бағалау — қорытынды.</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Ә.Кекілбаев «Аңыздың ақыры» · 10.2.2.1 · 10-сынып қазақ әдебиеті</div></footer>
+
+<script>
+(function(){
+  // ---- Шындық па, аңыз ба? ----
+  var tf=[
+    {t:'Романның сюжеті шығыс аңызына негізделген.',a:true,w:'Дұрыс: желі шығыс аңызынан алынған.'},
+    {t:'«Аңыздың ақыры» — оқиғаны жылнама ретінде ғана баяндайтын шығарма.',a:false,w:'Жалған: роман философиялық және психологиялық астарға құрылған.'},
+    {t:'Мұнара — романдағы басты символдардың бірі.',a:true,w:'Дұрыс: мұнара жоғарғы және төменгі әлемдерді қарсы қояды.'},
+    {t:'Қызыл алма — адалдықтың символы.',a:false,w:'Жалған: құрт түскен алма — жалған билік пен сатқындықтың белгісі.'},
+    {t:'Автор кейіпкердің ішкі жан дүниесіне терең үңіледі.',a:true,w:'Дұрыс: психологизм мен «сана ағымы» тәсілі қолданылған.'}
+  ];
+  var tfBox=document.getElementById('tf'),tfScore=document.getElementById('tfscore'),tfDone=0,tfOk=0;
+  tf.forEach(function(q,i){
+    var d=document.createElement('div');d.className='tf-item';
+    d.innerHTML='<p>'+(i+1)+'. '+q.t+'</p><div class="row"><button class="chip" data-v="1">Шын</button><button class="chip" data-v="0">Жалған</button></div><div class="fb"></div>';
+    d.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b||d.dataset.done)return;
+      d.dataset.done=1;tfDone++;
+      var ok=(b.dataset.v==='1')===q.a;if(ok)tfOk++;
+      var fb=d.querySelector('.fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'Дұрыс! ':'Қате. ')+q.w;
+      tfScore.textContent='Нәтиже: '+tfOk+' / '+tf.length+(tfDone===tf.length?' — аяқталды':'');
+    });
+    tfBox.appendChild(d);
+  });
+
+  // ---- Мұнараға шық! ----
+  var qs=[
+    {q:'Авторлық идея дегеніміз не?',o:['Автордың шығарма арқылы жеткізетін басты ойы','Оқиғалардың хронологиялық тізбегі','Кейіпкерлердің саны'],a:0},
+    {q:'Романның желісі қандай дереккөзге сүйенеді?',o:['Заманауи репортаж','Шығыс аңызы','Ғылыми трактат'],a:1},
+    {q:'Мұнара қандай екі әлемді қарсы қояды?',o:['Шығыс пен Батысты','Өткен мен болашақты','Арман әлемі мен қала күйбеңін'],a:2},
+    {q:'Құрт түскен қызыл алма нені білдіреді?',o:['Сырты әдемі, іші жалған билікті','Бейбітшілік пен молшылықты','Әміршінің байлығын'],a:0},
+    {q:'Идеяның өмір шындығымен байланысы неде?',o:['Тек өткен дәуірді суреттейді','Аңыз арқылы барлық заманға ортақ мәселелерді көтереді','Бүгінгі өмірмен байланысы жоқ'],a:1}
+  ];
+  var tw=document.getElementById('tower'),qb=document.getElementById('qbox'),cur=0,lit=0;
+  for(var k=0;k<qs.length;k++){var f=document.createElement('div');f.className='floor';tw.appendChild(f);}
+  function show(){
+    if(cur>=qs.length){
+      qb.innerHTML='<h3>'+(lit===5?'Мұнара шебері!':'Мұнара '+lit+' қабатқа жетті')+'</h3><p class="sec-sub">'+lit+' / 5 дұрыс жауап.</p><button class="btn" id="again">Қайта бастау</button>';
+      document.getElementById('again').onclick=function(){cur=0;lit=0;[].forEach.call(tw.children,function(x){x.className='floor'});show();};
+      return;
+    }
+    var q=qs[cur];
+    qb.innerHTML='<p class="eyebrow">Сұрақ '+(cur+1)+' / '+qs.length+'</p><h3 style="margin-bottom:14px">'+q.q+'</h3>';
+    q.o.forEach(function(t,i){
+      var b=document.createElement('button');b.className='opt';b.textContent=t;
+      b.onclick=function(){
+        var all=qb.querySelectorAll('.opt');[].forEach.call(all,function(x){x.disabled=true});
+        var ok=i===q.a;all[q.a].classList.add('right');if(!ok)b.classList.add('wrong');
+        tw.children[cur].classList.add(ok?'lit':'miss');if(ok)lit++;
+        var n=document.createElement('button');n.className='btn';n.textContent=cur===qs.length-1?'Нәтиже':'Келесі';
+        n.onclick=function(){cur++;show();};qb.appendChild(n);n.focus();
+      };
+      qb.appendChild(b);
+    });
+  }
+  show();
+
+  // ---- Балл ----
+  var pts=document.querySelectorAll('.pt'),sum=document.getElementById('sum'),gr=document.getElementById('grade');
+  function calc(){
+    var s=0;[].forEach.call(pts,function(c){if(c.checked)s+=+c.dataset.pts});
+    sum.textContent=s;
+    gr.textContent=s>=10?'«5» — өте жақсы':s>=8?'«4» — жақсы':s>=5?'«3» — қанағаттанарлық':'Қосымша қолдау қажет';
+  }
+  [].forEach.call(pts,function(c){c.addEventListener('change',calc)});calc();
+
+  // ---- Мұнара деңгейі ----
+  var lv=document.querySelectorAll('.lvl');
+  [].forEach.call(lv,function(b){b.addEventListener('click',function(){
+    [].forEach.call(lv,function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+  })});
+})();
+</script>
+
+</body>
+</html>
